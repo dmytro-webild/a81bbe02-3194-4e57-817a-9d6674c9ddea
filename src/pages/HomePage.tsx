@@ -43,8 +43,8 @@ export default function HomePage() {
           tag="00 / Studio Cockpit"
           title="DEIN TAG, VORBEREITET."
           description="Das intelligente Studio-Cockpit für Tattoo-Artists. Anfragen verwalten, Termine planen, Anzahlungen sichern und Kunden begeistern – alles an einem Ort."
-          imageSrc="photo://tattoo studio cockpit main app dashboard"
-          imageAlt="TULISH Cockpit Anfragen-Dashboard"
+          imageSrc="https://img.b2bpic.net/free-photo/close-up-hand-holding-futuristic-screen_23-2149126945.jpg"
+          imageAlt="Close up hand holding futuristic screen"
           primaryButton={{
             text: "Cockpit testen",
             href: "#pricing"
@@ -67,36 +67,36 @@ export default function HomePage() {
               title: "Anfrage-Inbox",
               category: "Intelligente Anfragen",
               description: "Sammle Motivideen, Platzierungswünsche und Referenzbilder übersichtlich an einem zentralen Ort.",
-              imageSrc: "photo://tattoo studio app interface request inbox",
-              imageAlt: "TULISH Cockpit Anfragen-Dashboard"
+              imageSrc: "https://img.b2bpic.net/free-photo/phone-with-ai-chat_1268-21801.jpg",
+              imageAlt: "Phone with AI chat"
             },
             {
               title: "Anzahlungen",
               category: "Automatisierte Zuweisung",
               description: "Automatische Anzahlungserinnerungen und sichere Zuweisung zu jedem Termin ohne lästiges Nachfassen.",
-              imageSrc: "photo://tattoo deposit management automated system",
-              imageAlt: "Anzahlungsverwaltung im Cockpit"
+              imageSrc: "https://img.b2bpic.net/free-photo/man-bed-working-laptop-checking-mail-watching-movie-listening-music_1321-1003.jpg",
+              imageAlt: "a man in bed working on a laptop, checking mail, watching a movie, listening to music"
             },
             {
               title: "Studio-Kalender",
               category: "Termin- & Artist-Planung",
               description: "Einheitliche Tages- und Wochenansichten für Artists, Gastexperten und Studio-Räume ohne Terminüberschneidungen.",
-              imageSrc: "photo://tattoo studio appointment calendar scheduling",
-              imageAlt: "Studio Kalender Ansicht"
+              imageSrc: "https://img.b2bpic.net/free-photo/lifestyle-tattooed-people_23-2149667362.jpg",
+              imageAlt: "Lifestyle of tattooed people"
             },
             {
               title: "KI & Vorlagen",
               category: "Schnelle Antworten",
               description: "Vorbereitete Nachrichtenvorlagen und KI-Unterstützung für zügige, sympathische Kundenkommunikation.",
-              imageSrc: "photo://ai message template assistant for tattoo studio",
-              imageAlt: "KI Nachrichtenvorlagen"
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-it-professional-using-tablet-building-ai-algorithms_482257-92639.jpg",
+              imageAlt: "Close up of IT professional using tablet building AI algorithms"
             },
             {
               title: "Tagesübersicht",
               category: "Orga & To-Dos",
               description: "Verwalte Tagesaufgaben, Einkaufslisten für Verbrauchsmaterialien und Tagesprotokolle direkt in Deinem Cockpit.",
-              imageSrc: "photo://tattoo studio daily checklist overview",
-              imageAlt: "Tagesübersicht und Einkaufsliste"
+              imageSrc: "https://img.b2bpic.net/free-photo/designer-work-office_158595-1181.jpg",
+              imageAlt: "Designer at work in office"
             }
           ]}
         />
@@ -132,8 +132,8 @@ export default function HomePage() {
         <MetricsPhotoGrow
           tag="03 / Das Cockpit"
           title="Mehr Zeit fürs Tätowieren. Weniger Orga-Chaos."
-          imageSrc="photo://tattoo studio cockpit dashboard overview"
-          imageAlt="TULISH Dashboard Tagesübersicht"
+          imageSrc="https://img.b2bpic.net/free-photo/man-drawing-sketch-tablet_1157-24940.jpg"
+          imageAlt="Man drawing the sketch in a tablet"
           items={[
             {
               value: 100,
@@ -262,22 +262,22 @@ export default function HomePage() {
               quote: "Seit wir TULISH nutzen, gehen keine Anfragen mehr in Instagram DMs verloren. Die Anzahlungen sind sofort erledigt!",
               name: "Ulker Mamedov",
               role: "Inhaber & Artist, Don't Tell Mom Tattoo",
-              imageSrc: "photo://tattoo artist male portrait",
-              imageAlt: "Ulker Mamedov"
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-plus-size-male-social-media-influencer_23-2151396732.jpg",
+              imageAlt: "Portrait of plus-size male social media influencer"
             },
             {
               quote: "Endlich habe ich am Abend Feierabend und muss nicht 2 Stunden Nachrichten beantworten. Die Tagesübersicht ist genial.",
               name: "Elena V.",
               role: "Resident Artist, Black Ink Collective",
-              imageSrc: "photo://tattoo artist female portrait",
-              imageAlt: "Elena V."
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-young-woman-holding-disposable-coffee-cup_23-2147909865.jpg",
+              imageAlt: "Beautiful young woman holding disposable coffee cup"
             },
             {
               quote: "Die Vorlagen und der integrierte Kalender sparen unserem Studio jeden Tag wertvolle Zeit.",
               name: "Marco S.",
               role: "Studio Manager, Sacred Art Studio",
-              imageSrc: "photo://tattoo studio manager portrait",
-              imageAlt: "Marco S."
+              imageSrc: "https://img.b2bpic.net/free-photo/redhead-non-binary-person-wearing-medical-mask_23-2148760594.jpg",
+              imageAlt: "Redhead non binary person wearing a medical mask"
             }
           ]}
         />
@@ -327,32 +327,32 @@ export default function HomePage() {
           }}
           items={[
             {
-              imageSrc: "photo://tattoo studio software dashboard",
-              imageAlt: "TULISH Cockpit Dashboard UI"
+              imageSrc: "https://img.b2bpic.net/free-photo/businesswoman-looking-company-marketing-research-statistics-laptop-screen-back-view-remote-analyst-analyzing-diagrams-pie-charts-computer-home-office-evening_482257-50337.jpg",
+              imageAlt: "Businesswoman looking at company marketing research statistics on laptop screen, back view. Remote analyst analyzing dia"
             },
             {
-              imageSrc: "photo://tattoo studio minimal branding",
-              imageAlt: "TULISH Studio Branding Banner"
+              imageSrc: "https://img.b2bpic.net/free-photo/natural-material-stationery-arrangement_23-2148898209.jpg",
+              imageAlt: "Natural material stationery arrangement"
             },
             {
-              imageSrc: "photo://tattoo studio minimal logo icon",
-              imageAlt: "TULISH Logo Icon"
+              imageSrc: "https://img.b2bpic.net/free-vector/collection-hand-drawn-tattoos-logo_23-2147652296.jpg",
+              imageAlt: "Collection of hand drawn tattoos logo"
             },
             {
-              imageSrc: "photo://tattoo artists working in studio",
-              imageAlt: "Support agents in headsets typing on laptops"
+              imageSrc: "https://img.b2bpic.net/free-photo/tattoo-master-painting-leg-with-machine_23-2147834053.jpg",
+              imageAlt: "Tattoo master painting on leg with machine"
             },
             {
-              imageSrc: "photo://modern tattoo studio interior space",
-              imageAlt: "Office floor with people working at screens"
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-living-room-interior-design_23-2151972900.jpg",
+              imageAlt: "Modern living room interior design"
             },
             {
-              imageSrc: "photo://tattoo artists planning flash design",
-              imageAlt: "Coworkers looking at a monitor together"
+              imageSrc: "https://img.b2bpic.net/free-photo/closeup-calligrapher-working-project_53876-26153.jpg",
+              imageAlt: "Closeup of a calligrapher working on a project"
             },
             {
-              imageSrc: "photo://tattoo studio manager working at desk",
-              imageAlt: "Manager helping a teammate at a laptop"
+              imageSrc: "https://img.b2bpic.net/free-photo/male-barista-with-tattoos-serving-coffee-counter_23-2149052847.jpg",
+              imageAlt: "Male barista with tattoos serving coffee at the counter"
             }
           ]}
         />
