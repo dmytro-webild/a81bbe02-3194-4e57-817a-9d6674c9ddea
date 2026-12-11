@@ -64,7 +64,7 @@ export default function HomePage() {
               title: "Anfrage-Inbox",
               category: "Intelligente Anfragen",
               description: "Sammle Motivideen, Platzierungswünsche und Referenzbilder übersichtlich an einem zentralen Ort.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323653-b6si9ufm.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323653-b6si9ufm.jpg?_wi=1",
               imageAlt: "TULISH Cockpit Anfragen-Dashboard"
             },
             {
@@ -92,7 +92,7 @@ export default function HomePage() {
               title: "Tagesübersicht",
               category: "Orga & To-Dos",
               description: "Verwalte Tagesaufgaben, Einkaufslisten für Verbrauchsmaterialien und Tagesprotokolle direkt in Deinem Cockpit.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/serious-businessman-headset-using-laptop-1600.webp",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/serious-businessman-headset-using-laptop-1600.webp?_wi=1",
               imageAlt: "Tagesübersicht und Einkaufsliste"
             }
           ]}
@@ -129,7 +129,7 @@ export default function HomePage() {
         <MetricsPhotoGrow
           tag="03 / Das Cockpit"
           title="Mehr Zeit fürs Tätowieren. Weniger Orga-Chaos."
-          imageSrc="https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323653-b6si9ufm.jpg"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323653-b6si9ufm.jpg?_wi=2"
           imageAlt="TULISH Dashboard Tagesübersicht"
           items={[
             {
@@ -259,7 +259,7 @@ export default function HomePage() {
               quote: "Seit wir TULISH nutzen, gehen keine Anfragen mehr in Instagram DMs verloren. Die Anzahlungen sind sofort erledigt!",
               name: "Ulker Mamedov",
               role: "Inhaber & Artist, Don't Tell Mom Tattoo",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/serious-businessman-headset-using-laptop-1600.webp",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/serious-businessman-headset-using-laptop-1600.webp?_wi=2",
               imageAlt: "Ulker Mamedov"
             },
             {
@@ -324,7 +324,7 @@ export default function HomePage() {
           }}
           items={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323653-b6si9ufm.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323653-b6si9ufm.jpg?_wi=3",
               imageAlt: "TULISH Cockpit Dashboard UI"
             },
             {
