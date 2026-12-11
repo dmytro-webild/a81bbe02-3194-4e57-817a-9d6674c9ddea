@@ -36,8 +36,8 @@ export default function HeroShapeSplit({
   secondaryButton = { text: "Funktionen entdecken", href: "#features" },
   scrollLabel = "Scrollen zum Entdecken",
   introDelay = 0,
-  imageSrc = "https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323653-b6si9ufm.jpg",
-  imageAlt = "TULISH Cockpit Anfragen-Dashboard",
+  imageSrc = "https://img.b2bpic.net/free-photo/empty-professional-office-with-high-tech-technology-dual-monitors-used-developing-business_482257-132975.jpg",
+  imageAlt = "Empty professional office with high tech technology and dual monitors used in developing business",
   ariaLabel,
   className,
 }: HeroShapeSplitProps) {

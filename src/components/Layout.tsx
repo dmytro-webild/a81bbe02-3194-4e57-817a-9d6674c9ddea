@@ -8,7 +8,7 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarMenuPill
           brand="TULISH"
-          logoSrc="https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323654-ng1hdfu8.png"
+          logoSrc="https://img.b2bpic.net/free-vector/flat-tattoo-gun-illustration_23-2150956473.jpg"
           mark="BETA"
           navItems={[
             {
