@@ -1,187 +1,193 @@
-import { useEffect, useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue, type Variants } from "motion/react";
+import { useImageReady } from "@/components/kit/kitMotion";
+import { CircleCheck, Sparkles } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import HorizontalScrollSection from "@/components/animation/HorizontalScrollSection";
-import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
-import { useKitMotion, type KitMotion } from "@/components/kit/kitMotion";
+import MakroTitle from "@/components/kit/MakroTitle";
+import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Work = { title: string; category: string; description?: string; imageSrc: string; imageAlt?: string };
+type GalleryItem = {
+  title: string;
+  category?: string;
+  description: string;
+  imageSrc: string;
+  imageAlt?: string;
+};
 
 type GalleryWordPanelsProps = {
   label?: string;
   title?: string;
-  items?: Work[];
+  description?: string;
+  items: GalleryItem[];
   ariaLabel?: string;
   className?: string;
 };
 
-const px = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
+const reveal = { type: "spring", bounce: 0.2, duration: 1 } as const;
+const uiSpring = { type: "spring", bounce: 0.2, duration: 1.5 } as const;
 
-const DEFAULT_ITEMS: Work[] = [
-  { title: "Halden", category: "Digital product", description: "A banking app for freelancers, built around one clear number. Positioning, interface and launch site.", imageSrc: px(3861969), imageAlt: "Laptop showing a dashboard" },
-  { title: "Fjord", category: "Culture and fashion", description: "An editorial voice for an independent label. Art direction, type and a responsive shop.", imageSrc: px(1181467), imageAlt: "Working at a laptop" },
-  { title: "Marlo", category: "Brand identity", description: "A new name and mark for a coffee roaster with three cafes. Identity, packaging and signage.", imageSrc: px(6476589), imageAlt: "Brand identity sketches" },
-  { title: "Vinter", category: "Architecture", description: "Letting a small practice speak through space and light. Visual direction and a project-led site.", imageSrc: px(1029757), imageAlt: "Bright office interior" },
+const SHRINK = 0.05;
+const TILT = 8;
+const PEEK = 14;
+
+const starts = [
+  { rotate: 10, x: 96 },
+  { rotate: -12, y: -64 },
+  { rotate: 14, x: 80, y: 96 },
+  { rotate: -10, x: 40, y: -72 },
 ];
 
-const COPIES = 4;
+const rise = (y: number): Variants => ({
+  hidden: { opacity: 0, y },
+  shown: { opacity: 1, y: 0, transition: reveal },
+});
 
-function Header({ label, title, kit, reduce }: { label: string; title: string; kit: KitMotion; reduce: boolean | null }) {
-  const words = title.trim().split(/\s+/).filter(Boolean);
-  const steps = Math.max(1, label.length);
-  const typed = steps * 0.02;
-  return (
-    <div className="flex flex-col gap-[1.5rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[var(--gap)]">
-      <div className="flex min-w-0 flex-col gap-[1.75rem] lg:gap-[2.5rem]">
-        {label && (
-          <div className="flex items-center gap-[14px] font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
-            {label && (
-              <motion.p
-                initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-                whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-                viewport={{ once: true }}
-                transition={{ duration: typed, ease: (t: number) => Math.floor(t * steps) / steps }}
-                className="whitespace-nowrap text-foreground"
-              >
-                {label}
-              </motion.p>
-            )}
-          </div>
-        )}
-        {words.length > 0 && (
-          <h2 aria-label={title} className="max-w-[14em] text-balance text-[length:var(--text-h2)] leading-none tracking-[-0.045em]">
-            {words.map((word, i) => (
-              <div key={i} aria-hidden="true" className="mr-[0.25em] -mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top last:mr-0">
-                <motion.div
-                  initial={reduce ? false : { y: "110%" }}
-                  whileInView={{ y: "0%" }}
-                  viewport={{ once: true }}
-                  transition={{ duration: kit.slow, ease: kit.ease, delay: typed * 0.5 + i * 0.04 }}
-                >
-                  {word}
-                </motion.div>
-              </div>
-            ))}
-          </h2>
-        )}
-      </div>
-    </div>
-  );
-}
+const front = (tile: number): Variants => ({
+  hidden: { opacity: 0, x: 0, y: 0, ...starts[tile % starts.length] },
+  shown: { opacity: 1, rotate: tile % 2 === 0 ? -2.5 : 2.5, x: 0, y: 0, transition: { ...uiSpring, delay: 0.2 } },
+});
 
-function Panel({ item, index, total, x, kit, reduce }: { item: Work; index: number; total: number; x: MotionValue<number>; kit: KitMotion; reduce: boolean | null }) {
-  const rowRef = useRef<HTMLDivElement>(null);
-  const geo = useRef({ base: 0, width: 1, view: 1 });
-  const red = index % 2 === 1;
-  const dir = index % 2 === 0 ? 1 : -1;
+type StackTileProps = { item: GalleryItem; index: number; total: number; progress: MotionValue<number> };
 
-  useEffect(() => {
-    const row = rowRef.current;
-    if (!row) return;
-    const measure = () => {
-      const rect = row.getBoundingClientRect();
-      geo.current = { base: rect.left - x.get(), width: rect.width || 1, view: window.innerWidth || 1 };
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(row);
-    return () => observer.disconnect();
-  }, [x]);
-
-  const offset = (v: number) => {
-    const { base, width, view } = geo.current;
-    return base + v + width / 2 - view / 2;
-  };
-  const wordX = useTransform(x, (v) => -offset(v) * 0.4 * dir);
-  const wordOpacity = useTransform(x, (v) => 0.15 + 0.85 * Math.max(0, 1 - Math.abs(offset(v)) / (geo.current.view * 0.5)));
-
-  const number = String(index + 1).padStart(2, "0");
-  const count = String(total).padStart(2, "0");
+const StackTile = ({ item, index, total, progress }: StackTileProps) => {
+  const reduceMotion = useReducedMotion();
+  const flip = index % 2 === 1;
+  const lastIndex = total - 1;
+  const segment = 1 / Math.max(lastIndex, 1);
+  const start = Math.min(index * segment, 0.999);
+  const behind = lastIndex - index;
+  const scale = useTransform(progress, [start, 1], [1, 1 - behind * SHRINK]);
+  const rotateX = useTransform(progress, [start, Math.min(start + segment, 1)], [0, behind ? TILT : 0]);
+  const dim = useTransform(progress, [start, 1], [0, Math.min(behind * 0.16, 0.5)]);
+  const still = reduceMotion || !behind;
+  const tileRef = useRef<HTMLElement>(null);
+  const tileInView = useInView(tileRef, { once: true, margin: "0px 0px -25% 0px" });
+  const tileReady = useImageReady(tileRef, tileInView);
 
   return (
-    <article className="h-[max(20rem,calc(100svh-30rem))] w-[100vw] px-[var(--gutter)] lg:h-[max(24rem,calc(100svh-18rem))]">
-      <div
-        className={cn(
-          "grid size-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden p-[var(--gutter)]",
-          red ? "border border-accent bg-[var(--accent-glass)] text-accent-foreground backdrop-blur-[10px] lg:backdrop-blur-[16px]" : "kit-glass",
-        )}
+    <div className="sticky [perspective:1600px]" style={{ top: `calc(clamp(4.5rem, 10svh, 7rem) + ${index * PEEK}px)` }}>
+      <motion.article
+        ref={tileRef}
+        initial={reduceMotion ? false : "hidden"}
+        animate={reduceMotion || (tileInView && tileReady) ? "shown" : "hidden"}
+        style={still ? undefined : { scale, rotateX }}
+        data-wash-frame=""
+        className="relative isolate flex origin-top flex-col overflow-hidden rounded-[var(--radius-card)] bg-deep/30 will-change-transform lg:block lg:h-[min(76svh,44rem)] shadow-lg"
       >
-        <div className="flex items-start justify-between gap-6 font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
-          <p className="min-w-0 truncate">
-            {number} / {item.category}
-          </p>
-          <p className="whitespace-nowrap">
-            {number} / {count}
-          </p>
-        </div>
-
-        <div
-          ref={rowRef}
+        <Media
+          src={item.imageSrc}
+          alt=""
           aria-hidden="true"
-          className="relative flex items-center overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+          loading="lazy"
+          decoding="async"
+          data-wash=""
+          className="pointer-events-none absolute inset-0 -z-2 size-full scale-[1.4] object-cover blur-[48px] saturate-[0.6]"
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-1 bg-linear-to-b from-card/40 via-card/15 to-deep/5" />
+        <div
+          className={cn(
+            "relative flex aspect-[1/1] w-full items-center justify-center px-[clamp(32px,8vw,80px)] py-[36px] sm:aspect-[4/3] lg:absolute lg:inset-y-0 lg:aspect-auto lg:w-1/2 lg:px-[clamp(40px,5vw,80px)]",
+            flip ? "lg:left-0" : "lg:right-0",
+          )}
         >
           <motion.div
-            style={reduce ? undefined : { x: wordX, opacity: wordOpacity }}
-            className="absolute left-1/2 top-1/2 flex w-max -translate-x-1/2 -translate-y-1/2 items-center gap-[0.22em] whitespace-nowrap text-[length:min(clamp(4.5rem,16vw,16rem),24svh)] leading-none tracking-[-0.065em] will-change-transform"
+            variants={front(index)}
+            style={{ transformPerspective: 1200 }}
+            className="w-[min(100%,26rem)] rounded-[var(--radius-image)] bg-card p-[8px] shadow-[0_1.5rem_3rem_-1.5rem_color-mix(in_srgb,var(--deep)_45%,transparent)]"
           >
-            {Array.from({ length: COPIES }, (_, i) => (
-              <div key={i} className="flex items-center gap-[0.22em]">
-                <p>{item.title}</p>
-                <div className="size-[0.13em] rounded-full bg-current" />
-              </div>
-            ))}
+            <Media
+              src={item.imageSrc}
+              alt={item.imageAlt ?? item.title}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full rounded-[calc(var(--radius-image)-6px)] object-cover lg:aspect-[4/5]"
+            />
           </motion.div>
         </div>
-
-        <div className="relative z-10 flex items-end justify-between gap-[var(--gap)]">
-          <motion.div initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.2 }} className="w-[clamp(8.5rem,17vw,16rem)] shrink-0">
-            <motion.div
-              variants={reduce ? undefined : { hidden: { clipPath: "inset(100% 0 0 0)" }, shown: { clipPath: "inset(0% 0 0 0)" } }}
-              transition={{ duration: kit.slow, ease: kit.ease }}
-            >
-              <motion.div variants={reduce ? undefined : { hidden: { scale: 1.08 }, shown: { scale: 1 } }} transition={{ duration: kit.slow, ease: kit.ease }}>
-                <ImageScrollParallax imageSrc={item.imageSrc} imageAlt={item.imageAlt ?? item.title} strength={0.1} className="rounded-none" />
-              </motion.div>
-            </motion.div>
-          </motion.div>
-          {item.description && (
-            <p className="max-w-[25rem] text-balance text-[length:var(--text-small)] leading-[1.5] opacity-80 lg:text-[length:var(--text-body)]">{item.description}</p>
+        <div
+          className={cn(
+            "relative m-[8px] mt-0 flex flex-col rounded-[calc(var(--radius-card)-8px)] bg-card p-[24px] text-card-foreground lg:absolute lg:inset-y-0 lg:m-0 lg:my-[8px] lg:w-[calc(50%-8px)] lg:p-[clamp(32px,4vw,48px)]",
+            flip ? "lg:right-[8px]" : "lg:left-[8px]",
           )}
+        >
+          {item.category && (
+            <motion.div
+              variants={rise(24)}
+              className="mb-[clamp(16px,3vw,32px)] flex w-fit max-w-full items-center gap-[8px] rounded-full bg-background py-[4px] pl-[4px] pr-[14px] text-foreground"
+            >
+              <div className="flex size-[26px] shrink-0 items-center justify-center rounded-full bg-card shadow-xs">
+                <Sparkles aria-hidden="true" className="size-[14px] text-accent-foreground opacity-80" strokeWidth={1.5} />
+              </div>
+              <p className="truncate text-[length:var(--text-label)] leading-[1.5]">{item.category}</p>
+            </motion.div>
+          )}
+          <motion.h3
+            variants={rise(48)}
+            className="max-w-[16ch] text-[length:var(--text-h2)] leading-[1.25] tracking-[-0.03em] text-balance [overflow-wrap:anywhere]"
+          >
+            {item.title}
+          </motion.h3>
+          <motion.p variants={rise(72)} className="mt-[16px] max-w-[30rem] text-[length:var(--text-body)] leading-[1.55] text-muted-foreground">
+            {item.description}
+          </motion.p>
+          <motion.div variants={rise(72)} className="mt-[28px] flex items-center gap-[10px] lg:mt-auto">
+            <CircleCheck aria-hidden="true" strokeWidth={1.5} className="size-[18px] shrink-0 text-accent-foreground" />
+            <p className="text-[length:var(--text-small)] leading-[1.45] text-muted-foreground font-medium">Im Studio Cockpit enthalten</p>
+          </motion.div>
         </div>
-      </div>
-    </article>
+        {!still && <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-10 bg-black" />}
+      </motion.article>
+    </div>
   );
-}
+};
 
-export default function GalleryWordPanels({
-  label = "04 / Selected work",
-  title = "Ideas out in the world.",
-  items = DEFAULT_ITEMS,
-  ariaLabel,
-  className,
-}: GalleryWordPanelsProps) {
-  const reduce = useReducedMotion();
-  const kit = useKitMotion();
-  const x = useMotionValue(0);
+export default function GalleryWordPanels({ label = "01 / Funktionen", title = "Alles für Dein Tattoo-Studio.", description, items, ariaLabel, className }: GalleryWordPanelsProps) {
+  const reduceMotion = useReducedMotion();
+  const listRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start start", "end end"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 40, restDelta: 0.0005 });
+
+  if (!items || items.length === 0) return null;
 
   return (
-    <section aria-label={ariaLabel ?? "Selected work"} className={cn("relative overflow-x-clip text-foreground", className)}>
-      <HorizontalScrollSection
-        compact
-        progress={false}
-        x={x}
-        header={<Header label={label} title={title} kit={kit} reduce={reduce} />}
-        headerClassName="w-[var(--container)] max-w-none px-0"
-        trackClassName="gap-0 px-0 md:gap-0"
-        className="py-0"
-      >
+    <section
+      data-scene
+      aria-label={ariaLabel ?? title}
+      className={cn("relative overflow-x-clip py-[var(--section-space)] text-foreground", className)}
+    >
+      <div className="mx-auto mb-[clamp(2.5rem,5vw,4rem)] flex w-[var(--container)] flex-col items-center text-center">
+        {label && (
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={reveal}
+            className="mb-[20px] whitespace-nowrap rounded-full bg-secondary px-[14px] py-[6px] text-[length:var(--text-label)] leading-[1.5] text-secondary-foreground"
+          >
+            {label}
+          </motion.p>
+        )}
+        <MakroTitle text={title} className="max-w-[18ch] text-[length:var(--text-h1)] leading-[1.2]" />
+        {description && (
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 72 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={reveal}
+            className="mt-[16px] max-w-[36rem] text-[length:var(--text-body-lg)] leading-[1.5] text-balance text-muted-foreground"
+          >
+            {description}
+          </motion.p>
+        )}
+      </div>
+      <div ref={listRef} className="mx-auto flex w-[var(--container)] flex-col gap-[12svh]">
         {items.map((item, index) => (
-          <Panel key={index} item={item} index={index} total={items.length} x={x} kit={kit} reduce={reduce} />
+          <StackTile key={index} item={item} index={index} total={items.length} progress={progress} />
         ))}
-      </HorizontalScrollSection>
+      </div>
     </section>
   );
 }

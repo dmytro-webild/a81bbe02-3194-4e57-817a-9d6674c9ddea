@@ -1,110 +1,94 @@
-import { Fragment } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { Sparkles } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
+import MakroTitle from "@/components/kit/MakroTitle";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Principle = { title: string; description?: string };
+type Step = {
+  title: string;
+  description: string;
+  imageSrc?: string;
+  imageAlt?: string;
+};
 
 type ProcessBentoPanelsProps = {
   tag?: string;
   title?: string;
   description?: string;
-  items?: Principle[];
+  items: Step[];
   ariaLabel?: string;
   className?: string;
 };
 
-const defaultItems: Principle[] = [
-  { title: "Listen first", description: "We start with your goals, your customers and what is not working yet." },
-  { title: "Keep it clear", description: "One idea at a time, said simply, so people understand you fast." },
-  { title: "Build to last", description: "Work that holds up as you grow, and that your team can run on its own." },
-  { title: "Stay close", description: "A small team, regular check-ins and one person who owns the timeline." },
-];
+const reveal = { type: "spring", bounce: 0.2, duration: 1 } as const;
+const VIEW = { once: true, margin: "0px 0px -8% 0px" } as const;
 
-const ProcessBentoPanels = ({
-  tag = "03 / Our approach",
-  title = "How we work.",
-  description = "A few simple principles behind every project.",
-  items = defaultItems,
+export default function ProcessBentoPanels({
+  tag = "02 / Ablauf",
+  title = "In 4 Schritten einsatzbereit.",
+  description = "Vom ersten Buchungslink bis zum perfekten Studio-Tagesablauf.",
+  items,
   ariaLabel,
   className,
-}: ProcessBentoPanelsProps) => {
-  const reduce = useReducedMotion() ?? false;
-  const kit = useKitMotion();
-  const words = title ? title.split(/\s+/) : [];
-  const labelSteps = tag.length;
+}: ProcessBentoPanelsProps) {
+  const reduceMotion = useReducedMotion();
+  const steps = items || [];
+
+  if (steps.length === 0) return null;
 
   return (
-    <section aria-label={ariaLabel ?? title ?? "Approach"} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className="kit-glass mx-auto flex w-[var(--container)] flex-col p-[1.375rem] lg:p-[clamp(2rem,3vw,3rem)]">
+    <section data-scene aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto mb-[clamp(2.5rem,5vw,4rem)] flex w-[var(--container)] flex-col items-center text-center">
         {tag && (
-          <motion.p
-            initial={reduce ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
-            whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-            viewport={{ once: true }}
-            transition={{ duration: labelSteps * 0.02, ease: (t: number) => Math.ceil(t * labelSteps) / labelSteps }}
-            className="self-start whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5]"
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEW}
+            transition={reveal}
+            className="mb-[20px] flex max-w-full items-center gap-[8px] rounded-full bg-card py-[4px] pl-[4px] pr-[14px] text-card-foreground shadow-xs"
           >
-            {tag}
+            <div className="flex size-[26px] shrink-0 items-center justify-center rounded-full bg-background">
+              <Sparkles aria-hidden="true" className="size-[14px] text-foreground opacity-80" strokeWidth={1.5} />
+            </div>
+            <p className="truncate text-[length:var(--text-label)] leading-[1.5]">{tag}</p>
+          </motion.div>
+        )}
+        {title && <MakroTitle text={title} className="max-w-[18ch] text-[length:var(--text-h1)] leading-[1.2]" />}
+        {description && (
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 72 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEW}
+            transition={{ ...reveal, delay: 0.15 }}
+            className="mt-[16px] max-w-[36rem] text-[length:var(--text-body-lg)] leading-[1.5] text-balance text-muted-foreground"
+          >
+            {description}
           </motion.p>
         )}
+      </div>
 
-        <div className="mt-[1.75rem] flex flex-col gap-[1.5rem] lg:mt-[2.5rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[5rem]">
-          <h2 className="min-w-0 text-balance text-[length:var(--text-h2)] [overflow-wrap:anywhere]">
-            {words.map((word, i) => (
-              <Fragment key={i}>
-                <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
-                  <motion.div
-                    initial={reduce ? false : { y: "110%" }}
-                    whileInView={{ y: "0%" }}
-                    viewport={{ once: true }}
-                    transition={{ duration: kit.base, ease: kit.ease, delay: labelSteps * 0.02 + i * 0.04 }}
-                    className="inline-block"
-                  >
-                    {word}
-                  </motion.div>
-                </div>
-                {i < words.length - 1 && " "}
-              </Fragment>
-            ))}
-          </h2>
-          {description && (
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: "1rem" }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
-              className="max-w-[18rem] shrink-0 text-balance text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.045em]"
-            >
-              {description}
-            </motion.p>
-          )}
-        </div>
-
-        <ul className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-[0.75rem] lg:grid-cols-2 lg:gap-[1rem] xl:grid-cols-4">
-          {items.map((item, i) => (
-            <motion.li
-              key={i}
-              initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
-              whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-              viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-              transition={{ duration: kit.slow, ease: kit.ease, delay: i * 0.08 }}
-              className={cn("flex min-h-[15rem] flex-col justify-between gap-[2rem] p-[1.75rem] lg:min-h-[19rem]", i === 0 ? "bg-accent text-accent-foreground" : "kit-card")}
-            >
-              <p className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5]">{`${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}</p>
-              <div className="flex flex-col gap-[0.75rem]">
-                <h3 className="text-balance text-[length:var(--text-h3)] leading-[1.02] [overflow-wrap:anywhere]">{item.title}</h3>
-                {item.description && <p className="max-w-[26rem] text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] opacity-80">{item.description}</p>}
-              </div>
-            </motion.li>
-          ))}
-        </ul>
+      <div className={cn("mx-auto grid w-[var(--container)] grid-cols-1 gap-[var(--gap)]", steps.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-3")}>
+        {steps.map((item, index) => (
+          <motion.article
+            key={index}
+            initial={reduceMotion ? false : { opacity: 0, y: 48 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEW}
+            transition={{ ...reveal, delay: index * 0.1 }}
+            className="flex flex-col justify-between rounded-[var(--radius-card)] bg-card p-[clamp(1.25rem,2vw,1.75rem)] text-card-foreground shadow-xs min-h-[14rem]"
+          >
+            <div className="flex flex-col gap-4">
+              <span className="flex size-[36px] items-center justify-center rounded-full bg-accent font-medium text-[length:var(--text-body)] leading-none text-accent-foreground">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="text-[length:var(--text-h3)] leading-[1.3] tracking-[-0.02em] text-balance [overflow-wrap:anywhere]">{item.title}</h3>
+            </div>
+            <p className="mt-4 text-[length:var(--text-body)] leading-[1.55] text-muted-foreground">{item.description}</p>
+          </motion.article>
+        ))}
       </div>
     </section>
   );
-};
-
-export default ProcessBentoPanels;
+}

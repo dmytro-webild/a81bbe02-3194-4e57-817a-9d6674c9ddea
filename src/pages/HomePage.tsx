@@ -33,66 +33,67 @@ export default function HomePage() {
       />
 
       <LoaderWordmarkHandoff
-        brand="Keel"
+        brand="TULISH"
+        mark="Cockpit"
       />
 
       <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
         <HeroShapeSplit
-          tag="00 / Keel"
-          title="Calm, fast support from one inbox"
-          description="Email, chat and calls in one queue, so your team replies faster and misses nothing."
+          tag="00 / Studio Cockpit"
+          title="DEIN TAG, VORBEREITET."
+          description="Das intelligente Studio-Cockpit für Tattoo-Artists. Anfragen verwalten, Termine planen, Anzahlungen sichern und Kunden begeistern – alles an einem Ort."
           primaryButton={{
-            text: "Start free trial",
+            text: "Cockpit testen",
             href: "#pricing"
           }}
           secondaryButton={{
-            text: "How it works",
-            href: "#process"
+            text: "Funktionen entdecken",
+            href: "#features"
           }}
-          scrollLabel="Scroll to explore"
+          scrollLabel="Scrollen zum Entdecken"
           introDelay={1.7}
         />
       </div>
 
       <div id="features" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="features" className="relative z-[45]" data-scene>
         <GalleryWordPanels
-          label="01 / Features"
-          title="Everything your team needs."
+          label="01 / Funktionen"
+          title="Alles für Dein Tattoo-Studio."
           items={[
             {
-              title: "Inbox",
-              category: "Shared inbox",
-              description: "Email, chat and calls land in one queue, each ticket assigned to the right person.",
+              title: "Anfrage-Inbox",
+              category: "Intelligente Anfragen",
+              description: "Sammle Motivideen, Platzierungswünsche und Referenzbilder übersichtlich an einem zentralen Ort.",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323653-b6si9ufm.jpg",
+              imageAlt: "TULISH Cockpit Anfragen-Dashboard"
+            },
+            {
+              title: "Anzahlungen",
+              category: "Automatisierte Zuweisung",
+              description: "Automatische Anzahlungserinnerungen und sichere Zuweisung zu jedem Termin ohne lästiges Nachfassen.",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/female-call-center-operator-headset-1600.webp",
-              imageAlt: "Support agent in a headset answering tickets on two screens"
+              imageAlt: "Anzahlungsverwaltung im Cockpit"
             },
             {
-              title: "Routing",
-              category: "Smart routing",
-              description: "Tickets go to the right team by topic, language or customer plan, with no manual sorting.",
+              title: "Studio-Kalender",
+              category: "Termin- & Artist-Planung",
+              description: "Einheitliche Tages- und Wochenansichten für Artists, Gastexperten und Studio-Räume ohne Terminüberschneidungen.",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/teleworkers-headsets-dark-office-1600.webp",
-              imageAlt: "Support team in headsets working side by side at laptops"
+              imageAlt: "Studio Kalender Ansicht"
             },
             {
-              title: "Replies",
-              category: "Saved replies",
-              description: "Answer common questions in one click, then edit before you send.",
+              title: "KI & Vorlagen",
+              category: "Schnelle Antworten",
+              description: "Vorbereitete Nachrichtenvorlagen und KI-Unterstützung für zügige, sympathische Kundenkommunikation.",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/focused-businesswoman-headset-using-laptop-1600.webp",
-              imageAlt: "Agent in a headset typing a reply on a laptop"
+              imageAlt: "KI Nachrichtenvorlagen"
             },
             {
-              title: "Articles",
-              category: "Help center",
-              description: "Publish answers customers can find on their own, day or night.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/beautiful-blonde-woman-working-laptop-1600.webp",
-              imageAlt: "Customer reading a help article on a laptop at night"
-            },
-            {
-              title: "Reports",
-              category: "Team reports",
-              description: "See response times, volume and satisfaction by team, week by week.",
+              title: "Tagesübersicht",
+              category: "Orga & To-Dos",
+              description: "Verwalte Tagesaufgaben, Einkaufslisten für Verbrauchsmaterialien und Tagesprotokolle direkt in Deinem Cockpit.",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/serious-businessman-headset-using-laptop-1600.webp",
-              imageAlt: "Support lead reviewing team numbers on two screens"
+              imageAlt: "Tagesübersicht und Einkaufsliste"
             }
           ]}
         />
@@ -100,25 +101,25 @@ export default function HomePage() {
 
       <div id="process" data-webild-section="ProcessBentoPanels" data-webild-section-id="ProcessBentoPanels-1" data-section="process" className="relative z-[45]">
         <ProcessBentoPanels
-          tag="02 / How it works"
-          title="Live in one afternoon."
-          description="Four steps from signup to your first answered ticket."
+          tag="02 / Ablauf"
+          title="In 4 Schritten einsatzbereit."
+          description="Vom ersten Buchungslink bis zum perfekten Studio-Tagesablauf."
           items={[
             {
-              title: "Connect channels",
-              description: "Link your support email, website chat and phone line in a few clicks."
+              title: "Buchungslink teilen",
+              description: "Binde Deinen TULISH-Link in Instagram, TikTok oder Deiner Website ein."
             },
             {
-              title: "Invite your team",
-              description: "Add agents, set up teams and choose who handles what."
+              title: "Anfragen & Motive bewerten",
+              description: "Prüfe Wünsche, Platzierung und Budget auf einen Blick in Deiner Inbox."
             },
             {
-              title: "Set your rules",
-              description: "Route tickets by topic and set reply targets for each plan."
+              title: "Anzahlung automatisch sichern",
+              description: "Bestätige Termine und lass Anzahlungen automatisiert vorab begleichen."
             },
             {
-              title: "Start answering",
-              description: "Reply from one inbox and watch response times drop from day one."
+              title: "Entspannt stechen",
+              description: "Nutze den vorbereiteten Tagesplaner und behalte alle To-Dos im Griff."
             }
           ]}
         />
@@ -126,30 +127,30 @@ export default function HomePage() {
 
       <div id="metrics" data-webild-section="MetricsPhotoGrow" data-webild-section-id="MetricsPhotoGrow-1" data-section="metrics" className="relative z-[45]">
         <MetricsPhotoGrow
-          tag="03 / Results"
-          title="Faster answers, happier customers."
-          imageSrc="https://storage.googleapis.com/webild/default/templates/saas-product/business-teammates-working-late-office-1600.webp"
-          imageAlt="Two teammates working late at their laptops in a dark office"
+          tag="03 / Das Cockpit"
+          title="Mehr Zeit fürs Tätowieren. Weniger Orga-Chaos."
+          imageSrc="https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323653-b6si9ufm.jpg"
+          imageAlt="TULISH Dashboard Tagesübersicht"
           items={[
             {
-              value: 3200,
-              suffix: "+",
-              label: "Support teams"
-            },
-            {
-              value: 42,
+              value: 100,
               suffix: "%",
-              label: "Faster first reply"
+              label: "Studio-Fokus"
             },
             {
-              value: 98,
-              suffix: "%",
-              label: "Customer satisfaction"
+              value: 0,
+              suffix: "",
+              label: "Offene verpasste Anzahlungen"
             },
             {
-              value: 12,
-              suffix: "M",
-              label: "Tickets each month"
+              value: 5,
+              suffix: "x",
+              label: "Schnellere Anfragenselektion"
+            },
+            {
+              value: 24,
+              suffix: "/7",
+              label: "Intelligentes Cockpit"
             }
           ]}
         />
@@ -157,92 +158,92 @@ export default function HomePage() {
 
       <div id="pricing" data-webild-section="PricingScopeColumns" data-webild-section-id="PricingScopeColumns-1" data-section="pricing" className="relative z-[45]">
         <PricingScopeColumns
-          tag="04 / Pricing"
-          title="Simple plans. Monthly billing."
-          description="Every plan includes a 14 day free trial. Change or cancel any time."
+          tag="04 / Preise"
+          title="Transparente Pläne für Artists & Studios."
+          description="14 Tage unverbindlich kostenlos testen. Keine Kreditkarte erforderlich."
           items={[
             {
-              title: "Starter",
-              description: "For small teams answering their first tickets.",
-              price: "$19",
-              period: "Per agent / month",
+              title: "Solo Artist",
+              description: "Perfekt für selbstständige Tattoo-Artists.",
+              price: "29€",
+              period: "Pro Monat",
               specs: [
                 {
-                  label: "Channels",
-                  value: "Email and chat"
+                  label: "Artists",
+                  value: "1 Artist"
                 },
                 {
-                  label: "Team",
-                  value: "Up to 5 agents"
+                  label: "Anfragen",
+                  value: "Unbegrenzt"
                 },
                 {
-                  label: "Reports",
-                  value: "Core reports"
+                  label: "Anzahlungen",
+                  value: "Inklusive"
                 },
                 {
                   label: "Support",
-                  value: "Email support"
+                  value: "E-Mail & WhatsApp"
                 }
               ],
               button: {
-                text: "Start free trial",
+                text: "Kostenlos testen",
                 href: "#cta"
               }
             },
             {
-              title: "Growth",
-              description: "For growing teams with more channels and rules.",
-              price: "$49",
-              period: "Per agent / month",
+              title: "Studio Cockpit",
+              description: "Für Tattoo-Studios mit mehreren Artists und Gast-Tätowierern.",
+              price: "69€",
+              period: "Pro Monat",
               specs: [
                 {
-                  label: "Channels",
-                  value: "Email, chat and phone"
+                  label: "Artists",
+                  value: "Bis zu 6 Artists"
                 },
                 {
-                  label: "Team",
-                  value: "Up to 50 agents"
+                  label: "Anfragen & Kalender",
+                  value: "Multi-Artist Planer"
                 },
                 {
-                  label: "Reports",
-                  value: "Custom dashboards"
+                  label: "KI-Vorlagen",
+                  value: "Voll integriert"
                 },
                 {
                   label: "Support",
-                  value: "Live chat support"
+                  value: "Prioritäts-Support"
                 }
               ],
               button: {
-                text: "Start free trial",
+                text: "Kostenlos testen",
                 href: "#cta"
               }
             },
             {
-              title: "Scale",
-              description: "For larger teams that need control and security.",
-              price: "$99",
-              period: "Per agent / month",
+              title: "Studio Network",
+              description: "Für große Studio-Ketten und Franchise-Betriebe.",
+              price: "149€",
+              period: "Pro Monat",
               specs: [
                 {
-                  label: "Channels",
-                  value: "Every channel"
+                  label: "Artists",
+                  value: "Unbegrenzte Artists"
                 },
                 {
-                  label: "Team",
-                  value: "Unlimited agents"
+                  label: "Standorte",
+                  value: "Mehrere Studios"
                 },
                 {
-                  label: "Reports",
-                  value: "Custom reports and API"
+                  label: "Anpassungen",
+                  value: "Eigene Branding-Optionen"
                 },
                 {
                   label: "Support",
-                  value: "Named success manager"
+                  value: "Persönlicher Ansprechpartner"
                 }
               ],
               button: {
-                text: "Talk to sales",
-                href: "mailto:sales@keelhq.com"
+                text: "Demo buchen",
+                href: ""
               }
             }
           ]}
@@ -251,29 +252,29 @@ export default function HomePage() {
 
       <div id="testimonial" data-webild-section="TestimonialPortraitQuote" data-webild-section-id="TestimonialPortraitQuote-1" data-section="testimonial" className="relative z-[45]">
         <TestimonialPortraitQuote
-          label="05 / Customers"
-          title="Teams that switched."
+          label="05 / Referenzen"
+          title="Von Tattoo-Artists vertraut."
           items={[
             {
-              quote: "We moved three inboxes into Keel in one afternoon. First replies went from six hours to under one, and nobody misses the old setup.",
-              name: "Laura",
-              role: "Support lead, Brightline Retail",
+              quote: "Seit wir TULISH nutzen, gehen keine Anfragen mehr in Instagram DMs verloren. Die Anzahlungen sind sofort erledigt!",
+              name: "Ulker Mamedov",
+              role: "Inhaber & Artist, Don't Tell Mom Tattoo",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/serious-businessman-headset-using-laptop-1600.webp",
+              imageAlt: "Ulker Mamedov"
+            },
+            {
+              quote: "Endlich habe ich am Abend Feierabend und muss nicht 2 Stunden Nachrichten beantworten. Die Tagesübersicht ist genial.",
+              name: "Elena V.",
+              role: "Resident Artist, Black Ink Collective",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/portrait-smiley-moder-female-1600.webp",
-              imageAlt: "Portrait of Laura"
+              imageAlt: "Elena V."
             },
             {
-              quote: "Routing alone saved us a full hire. Billing questions go straight to billing, and the team finally works from one clear queue.",
-              name: "Daniel",
-              role: "Operations manager, Kestrel Health",
+              quote: "Die Vorlagen und der integrierte Kalender sparen unserem Studio jeden Tag wertvolle Zeit.",
+              name: "Marco S.",
+              role: "Studio Manager, Sacred Art Studio",
               imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/smiley-man-posing-while-holding-laptop-1600.webp",
-              imageAlt: "Portrait of Daniel holding a laptop"
-            },
-            {
-              quote: "The reports show exactly where tickets get stuck. We fixed two slow handoffs in the first month and our satisfaction score went up.",
-              name: "Sofia",
-              role: "Customer success lead, Arbor Labs",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/businesswoman-posing-1600.webp",
-              imageAlt: "Portrait of Sofia at her desk"
+              imageAlt: "Marco S."
             }
           ]}
         />
@@ -281,28 +282,28 @@ export default function HomePage() {
 
       <div id="faq" data-webild-section="FaqHairlineIndex" data-webild-section-id="FaqHairlineIndex-1" data-section="faq" className="relative z-[45]">
         <FaqHairlineIndex
-          tag="06 / Questions"
-          title="Good to know."
+          tag="06 / FAQ"
+          title="Fragen & Antworten zu TULISH."
           items={[
             {
-              title: "Is there a free trial?",
-              description: "Yes. Every plan starts with 14 days free and no card needed. Your tickets and settings stay when you upgrade."
+              title: "Wie unterstützt TULISH bei Anzahlungen?",
+              description: "TULISH generiert automatisch Zahlungslinks und erinnert Kunden an offene Anzahlungen vor der Terminbestätigung."
             },
             {
-              title: "Can we import our old tickets?",
-              description: "Yes. Bring tickets, contacts and saved replies from most help desks in a few minutes, or let our team move them for you."
+              title: "Kann ich TULISH kostenlos testen?",
+              description: "Ja, Du kannst TULISH 14 Tage lang mit vollem Funktionsumfang testen – ganz ohne Kreditkarte."
             },
             {
-              title: "Which channels does Keel support?",
-              description: "Email and website chat on every plan, plus phone and social messages on Growth and Scale. Anything else connects through our open API."
+              title: "Funktioniert TULISH auch für Gast-Artists?",
+              description: "Ja! Du kannst Gast-Tätowierer temporär in Deinem Studio-Cockpit freischalten und deren Kalender verwalten."
             },
             {
-              title: "Is our data secure?",
-              description: "Data is encrypted in transit and at rest, stored in the EU or US, and access is logged for every agent."
+              title: "Kann ich bestehende Kunden und Termine importieren?",
+              description: "Unser Support hilft Dir beim einfachen Import Deiner Kundendaten und bestehenden Buchungen."
             },
             {
-              title: "Can we change plans later?",
-              description: "Yes. Move up or down any time, and billing adjusts on your next monthly invoice."
+              title: "Ist TULISH auf Mobilgeräten und Tablets nutzbar?",
+              description: "Ja, TULISH ist vollständig responsive und optimiert für Smartphone, Tablet und PC im Studio."
             }
           ]}
         />
@@ -310,29 +311,29 @@ export default function HomePage() {
 
       <div id="cta" data-webild-section="CtaFloatingScreens" data-webild-section-id="CtaFloatingScreens-1" data-section="cta" className="relative z-[45]">
         <CtaFloatingScreens
-          tag="07 / Get started"
-          title="Give your team a calmer inbox."
-          word="Calm"
+          tag="07 / Loslegen"
+          title="Starte jetzt mit Deinem TULISH Studio-Cockpit."
+          word="Vorbereitet"
           primaryButton={{
-            text: "Start free trial",
+            text: "Jetzt kostenlos testen",
             href: "#pricing"
           }}
           secondaryButton={{
-            text: "Book a demo",
-            href: "mailto:sales@keelhq.com"
+            text: "Demo vereinbaren",
+            href: ""
           }}
           items={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/modern-equipped-computer-lab-1600.webp",
-              imageAlt: "Laptop showing a dark analytics dashboard"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323653-b6si9ufm.jpg",
+              imageAlt: "TULISH Cockpit Dashboard UI"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/woman-with-headphones-working-1600.webp",
-              imageAlt: "Agent with a headset working at a monitor at night"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323656-0yc26bxc.png",
+              imageAlt: "TULISH Studio Branding Banner"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/business-teammates-working-late-1600.webp",
-              imageAlt: "Teammates working late at their laptops"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323654-ng1hdfu8.png",
+              imageAlt: "TULISH Logo Icon"
             },
             {
               imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/focused-coworkers-headsets-typing-laptops-1600.webp",
