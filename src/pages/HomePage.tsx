@@ -7,13 +7,14 @@ import TestimonialPortraitQuote from "@/components/sections/testimonial/Testimon
 import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import CtaFloatingScreens from "@/components/sections/statement/CtaFloatingScreens";
 import ModelStage from "@/components/kit/ModelStage";
+import TulishLogoModel from "@/components/models/TulishLogoModel";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 
 export default function HomePage() {
   return (
     <>
       <ModelStage
-        shape="frame"
+        model={<TulishLogoModel />}
         fixed={{
           sm: {
             y: 0.8,
