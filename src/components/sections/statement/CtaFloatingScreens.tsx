@@ -39,7 +39,7 @@ export default function CtaFloatingScreens({
   const boardRef = useRef<HTMLImageElement>(null);
   const boardIn = useInView(boardRef, { once: true, margin: "0px 0px -10% 0px" });
 
-  const mainImage = items[0]?.imageSrc ?? "photo://tattoo studio software dashboard";
+  const mainImage = items[0]?.imageSrc ?? "https://img.b2bpic.net/free-photo/empty-business-workplace-equipped-with-modern-tech-tools-serve-enterprise_482257-125151.jpg";
   const mainAlt = items[0]?.imageAlt ?? title ?? "";
 
   return (
