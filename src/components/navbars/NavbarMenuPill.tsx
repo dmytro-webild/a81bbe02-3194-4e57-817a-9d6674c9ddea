@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 
 type NavItem = { name: string; href: string };
@@ -14,134 +14,163 @@ type NavbarMenuPillProps = {
   contact?: { text: string; href: string };
   menuText?: string;
   closeText?: string;
+  introDelay?: number;
 };
 
-const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
+const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
+const variantSpring = { type: "spring", bounce: 0, duration: 0.8 } as const;
 
-const NavbarMenuPill = ({
-  brand = "Ostra",
+export default function NavbarMenuPill({
+  brand = "TULISH",
   logoSrc,
   mark,
-  navItems = [
-    { name: "Studio", href: "#about" },
-    { name: "Work", href: "#gallery" },
-    { name: "Services", href: "#services" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "Contact", href: "#contact" },
-  ],
-  contact = { text: "hello@ostra.studio", href: "mailto:hello@ostra.studio" },
-  menuText = "Menu",
-  closeText = "Close",
-}: NavbarMenuPillProps) => {
-  const reduce = useReducedMotion();
+  navItems = [],
+  contact,
+  menuText = "Menü",
+  closeText = "Schließen",
+  introDelay = 0,
+}: NavbarMenuPillProps) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const reduce = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
-  const hidden = useRef(false);
-  const y = useMotionValue("0%");
-  const { scrollY } = useScroll();
+
   useMenuDialog(open, panelRef, () => setOpen(false));
 
-  useMotionValueEvent(scrollY, "change", (v) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    const hide = v > 120 && v > prev;
-    if (hide === hidden.current) return;
-    hidden.current = hide;
-    animate(y, hide ? "-110%" : "0%", { duration: reduce ? 0 : 0.6, ease: EXPO_OUT });
-  });
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 24);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  const solid = scrolled || open;
 
   return (
-    <>
-      <motion.nav
-        aria-label="Main"
-        style={{ y: open ? "0%" : y }}
-        className={`fixed inset-x-0 top-0 flex items-center justify-between py-[1.25rem] pl-[0.75rem] pr-[1.25rem] text-foreground lg:pl-[1.5rem] ${open ? "z-[56]" : "z-50"}`}
+    <motion.nav
+      aria-label="Main"
+      initial={reduce ? false : { opacity: 0, y: -80 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ ...spring, delay: introDelay }}
+      className="fixed inset-x-0 top-[0.75rem] z-[60]"
+    >
+      <div
+        className={`relative mx-auto w-[var(--container)] rounded-[var(--radius-card)] transition-colors duration-700 ${
+          solid
+            ? "bg-[color-mix(in_srgb,var(--card)_92%,transparent)] text-card-foreground backdrop-blur-[12px] shadow-sm"
+            : "bg-transparent text-foreground"
+        }`}
       >
-        <a href="#" className="flex min-w-0 items-center gap-[0.375rem]">
-          {logoSrc ? (
-            <img src={logoSrc} alt="" loading="eager" decoding="async" className="size-[1.125rem] object-contain" />
-          ) : (
-            <svg aria-hidden="true" viewBox="0 0 18 18" className="size-[1.125rem] shrink-0 fill-current">
-              <path d="M0 9a9 9 0 0 1 9-9v5.5A3.5 3.5 0 0 0 5.5 9Z" />
-              <path d="M9 0a9 9 0 0 1 9 9h-5.5A3.5 3.5 0 0 0 9 5.5Z" opacity="0.55" />
-              <path d="M18 9a9 9 0 0 1-9 9v-5.5A3.5 3.5 0 0 0 12.5 9Z" />
-              <path d="M9 18a9 9 0 0 1-9-9h5.5A3.5 3.5 0 0 0 9 12.5Z" opacity="0.55" />
-            </svg>
-          )}
-          <div className="flex items-start">
-            <p className="truncate text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em]">{brand}</p>
-            {mark && <p className="text-[length:var(--text-label)] leading-none text-accent">{mark}</p>}
-          </div>
-        </a>
-
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-label={open ? closeText : menuText}
-          onClick={() => setOpen((value) => !value)}
-          className="flex h-[2.75rem] shrink-0 items-center justify-center gap-[0.5625rem] rounded-full border border-foreground px-[1.0625rem] transition-colors duration-300 hover:bg-foreground hover:text-background"
-        >
-          <div aria-hidden="true" className="grid font-mono text-[length:var(--text-label)] uppercase leading-none">
-            <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}>{menuText}</p>
-            <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}>{closeText}</p>
-          </div>
-          <div aria-hidden="true" className="relative h-[0.5rem] w-[1.125rem]">
-            <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 rotate-45" : "top-0"}`} />
-            <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 -rotate-45" : "bottom-0"}`} />
-          </div>
-        </button>
-      </motion.nav>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="sheet"
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label={menuText}
-            initial={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
-            animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
-            exit={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
-            transition={{ duration: 0.8, ease: EXPO_OUT }}
-            className="fixed inset-0 z-[55] flex flex-col bg-background px-[var(--gutter)] pb-[clamp(1.5rem,4svh,2.5rem)] pt-[clamp(6.5rem,16svh,9rem)] text-foreground"
-          >
-            <ul className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(0.25rem,1svh,0.75rem)] overflow-y-auto">
-              {navItems.map((item, i) => (
-                <li key={`${i}-${item.href}`} className="border-b border-border pb-[clamp(0.25rem,1svh,0.75rem)]">
-                  <a href={item.href} onClick={() => setOpen(false)} className="group flex items-start gap-[clamp(0.75rem,2vw,1.5rem)]">
-                    <p className="pt-[0.6em] font-mono text-[length:var(--text-label)] text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
-                    <div className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
-                      <motion.p
-                        initial={reduce ? false : { y: "110%" }}
-                        animate={{ y: "0%" }}
-                        transition={{ duration: 1, ease: EXPO_OUT, delay: 0.2 + i * 0.06 }}
-                        className="text-[length:var(--text-h2)] leading-none tracking-[-0.045em] [overflow-wrap:anywhere] transition-colors duration-300 group-hover:text-accent"
-                      >
-                        {item.name}
-                      </motion.p>
-                    </div>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            {contact && (
-              <motion.div
-                initial={reduce ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: EXPO_OUT, delay: 0.4 }}
-                className="mx-auto mt-auto flex w-[var(--container)] justify-between gap-[1rem] pt-[2rem] font-mono text-[length:var(--text-label)] uppercase"
-              >
-                <a href={contact.href} className="btn-link normal-case">
-                  {contact.text}
-                </a>
-                <p className="text-muted-foreground">{brand}</p>
-              </motion.div>
+        <div className="flex h-[3.5rem] items-center justify-between gap-[var(--gap)] pl-[1rem] pr-[0.375rem] lg:pl-[1.25rem] lg:pr-[0.625rem]">
+          <a href="#" aria-label={brand} className="flex min-h-[44px] min-w-0 items-center gap-2">
+            {logoSrc ? (
+              <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[2rem] w-auto max-w-[40vw] object-contain" />
+            ) : (
+              <p className="truncate font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] leading-none tracking-[var(--heading-tracking)] pb-[0.2em] -mb-[0.2em]">
+                {brand}
+              </p>
             )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
-  );
-};
+            {mark && (
+              <span className="rounded-full bg-accent px-2 py-0.5 text-[0.7rem] font-semibold text-accent-foreground">
+                {mark}
+              </span>
+            )}
+          </a>
 
-export default NavbarMenuPill;
+          <div className="hidden min-w-0 items-center gap-[clamp(1rem,2.6vw,2.5rem)] min-[94.5rem]:flex">
+            {navItems.map((item, i) => (
+              <a
+                key={`${i}-${item.name}`}
+                href={item.href}
+                className="whitespace-nowrap text-[length:var(--text-label)] leading-[1.5] opacity-75 transition-opacity duration-300 hover:opacity-100"
+              >
+                {item.name}
+              </a>
+            ))}
+          </div>
+
+          <div className="flex shrink-0 items-center gap-[0.5rem]">
+            {contact && (
+              <a href={contact.href} className="btn-secondary btn-nav btn-sm hidden lg:inline-flex">
+                {contact.text}
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              aria-expanded={open}
+              aria-label={open ? closeText : menuText}
+              className="relative flex size-[44px] items-center justify-center lg:size-[2.25rem] lg:rounded-[0.75rem] lg:bg-card lg:text-card-foreground min-[94.5rem]:hidden"
+            >
+              <div aria-hidden="true" className="relative h-[8px] w-[18px]">
+                <motion.div
+                  initial={false}
+                  animate={open ? { top: "50%", y: "-50%", rotate: 45 } : { top: "0%", y: "0%", rotate: 0 }}
+                  transition={variantSpring}
+                  className="absolute left-0 h-[1.5px] w-full rounded-full bg-current"
+                />
+                <motion.div
+                  initial={false}
+                  animate={open ? { top: "50%", y: "-50%", rotate: -45 } : { top: "100%", y: "-100%", rotate: 0 }}
+                  transition={variantSpring}
+                  className="absolute left-0 h-[1.5px] w-full rounded-full bg-current"
+                />
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              key="panel"
+              ref={panelRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={menuText}
+              data-lenis-prevent
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={reduce ? { duration: 0 } : variantSpring}
+              className="overflow-hidden lg:absolute lg:right-0 lg:top-full lg:mt-[0.5rem] lg:w-[22rem] lg:rounded-[var(--radius-card)] lg:bg-card lg:text-card-foreground min-[94.5rem]:hidden"
+            >
+              <div className="flex max-h-[calc(100svh-6rem)] flex-col gap-[1.5rem] overflow-y-auto px-[1rem] pb-[1.25rem] pt-[0.5rem] lg:px-[1.25rem] lg:pt-[1rem]">
+                <div className="flex flex-col">
+                  {navItems.map((item, i) => (
+                    <motion.a
+                      key={`${i}-${item.name}`}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      initial={reduce ? false : { opacity: 0, y: 24 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ ...spring, delay: 0.05 + i * 0.05 }}
+                      className="py-[0.4rem] font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-[1.25] tracking-[var(--heading-tracking)] [overflow-wrap:anywhere]"
+                    >
+                      {item.name}
+                    </motion.a>
+                  ))}
+                </div>
+                {contact && (
+                  <a href={contact.href} onClick={() => setOpen(false)} className="btn-primary self-start lg:hidden">
+                    {contact.text}
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </motion.nav>
+  );
+}
