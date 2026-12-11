@@ -8,7 +8,7 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarMenuPill
           brand="TULISH"
-          logoSrc="photo://tattoo studio minimal logo icon"
+          logoSrc="https://img.b2bpic.net/free-vector/flat-tattoo-gun-illustration_23-2150956473.jpg"
           mark="BETA"
           navItems={[
             {
