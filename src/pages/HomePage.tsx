@@ -43,6 +43,8 @@ export default function HomePage() {
           tag="00 / Studio Cockpit"
           title="DEIN TAG, VORBEREITET."
           description="Das intelligente Studio-Cockpit für Tattoo-Artists. Anfragen verwalten, Termine planen, Anzahlungen sichern und Kunden begeistern – alles an einem Ort."
+          imageSrc="photo://tattoo studio cockpit main app dashboard"
+          imageAlt="TULISH Cockpit Anfragen-Dashboard"
           primaryButton={{
             text: "Cockpit testen",
             href: "#pricing"
@@ -65,35 +67,35 @@ export default function HomePage() {
               title: "Anfrage-Inbox",
               category: "Intelligente Anfragen",
               description: "Sammle Motivideen, Platzierungswünsche und Referenzbilder übersichtlich an einem zentralen Ort.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323653-b6si9ufm.jpg?_wi=1",
+              imageSrc: "photo://tattoo studio app interface request inbox",
               imageAlt: "TULISH Cockpit Anfragen-Dashboard"
             },
             {
               title: "Anzahlungen",
               category: "Automatisierte Zuweisung",
               description: "Automatische Anzahlungserinnerungen und sichere Zuweisung zu jedem Termin ohne lästiges Nachfassen.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/female-call-center-operator-headset-1600.webp",
+              imageSrc: "photo://tattoo deposit management automated system",
               imageAlt: "Anzahlungsverwaltung im Cockpit"
             },
             {
               title: "Studio-Kalender",
               category: "Termin- & Artist-Planung",
               description: "Einheitliche Tages- und Wochenansichten für Artists, Gastexperten und Studio-Räume ohne Terminüberschneidungen.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/teleworkers-headsets-dark-office-1600.webp",
+              imageSrc: "photo://tattoo studio appointment calendar scheduling",
               imageAlt: "Studio Kalender Ansicht"
             },
             {
               title: "KI & Vorlagen",
               category: "Schnelle Antworten",
               description: "Vorbereitete Nachrichtenvorlagen und KI-Unterstützung für zügige, sympathische Kundenkommunikation.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/focused-businesswoman-headset-using-laptop-1600.webp",
+              imageSrc: "photo://ai message template assistant for tattoo studio",
               imageAlt: "KI Nachrichtenvorlagen"
             },
             {
               title: "Tagesübersicht",
               category: "Orga & To-Dos",
               description: "Verwalte Tagesaufgaben, Einkaufslisten für Verbrauchsmaterialien und Tagesprotokolle direkt in Deinem Cockpit.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/serious-businessman-headset-using-laptop-1600.webp?_wi=1",
+              imageSrc: "photo://tattoo studio daily checklist overview",
               imageAlt: "Tagesübersicht und Einkaufsliste"
             }
           ]}
@@ -130,7 +132,7 @@ export default function HomePage() {
         <MetricsPhotoGrow
           tag="03 / Das Cockpit"
           title="Mehr Zeit fürs Tätowieren. Weniger Orga-Chaos."
-          imageSrc="https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323653-b6si9ufm.jpg?_wi=2"
+          imageSrc="photo://tattoo studio cockpit dashboard overview"
           imageAlt="TULISH Dashboard Tagesübersicht"
           items={[
             {
@@ -260,21 +262,21 @@ export default function HomePage() {
               quote: "Seit wir TULISH nutzen, gehen keine Anfragen mehr in Instagram DMs verloren. Die Anzahlungen sind sofort erledigt!",
               name: "Ulker Mamedov",
               role: "Inhaber & Artist, Don't Tell Mom Tattoo",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/serious-businessman-headset-using-laptop-1600.webp?_wi=2",
+              imageSrc: "photo://tattoo artist male portrait",
               imageAlt: "Ulker Mamedov"
             },
             {
               quote: "Endlich habe ich am Abend Feierabend und muss nicht 2 Stunden Nachrichten beantworten. Die Tagesübersicht ist genial.",
               name: "Elena V.",
               role: "Resident Artist, Black Ink Collective",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/portrait-smiley-moder-female-1600.webp",
+              imageSrc: "photo://tattoo artist female portrait",
               imageAlt: "Elena V."
             },
             {
               quote: "Die Vorlagen und der integrierte Kalender sparen unserem Studio jeden Tag wertvolle Zeit.",
               name: "Marco S.",
               role: "Studio Manager, Sacred Art Studio",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/smiley-man-posing-while-holding-laptop-1600.webp",
+              imageSrc: "photo://tattoo studio manager portrait",
               imageAlt: "Marco S."
             }
           ]}
@@ -325,31 +327,31 @@ export default function HomePage() {
           }}
           items={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323653-b6si9ufm.jpg?_wi=3",
+              imageSrc: "photo://tattoo studio software dashboard",
               imageAlt: "TULISH Cockpit Dashboard UI"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323656-0yc26bxc.png",
+              imageSrc: "photo://tattoo studio minimal branding",
               imageAlt: "TULISH Studio Branding Banner"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323654-ng1hdfu8.png",
+              imageSrc: "photo://tattoo studio minimal logo icon",
               imageAlt: "TULISH Logo Icon"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/focused-coworkers-headsets-typing-laptops-1600.webp",
+              imageSrc: "photo://tattoo artists working in studio",
               imageAlt: "Support agents in headsets typing on laptops"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/people-working-office-1600.webp",
+              imageSrc: "photo://modern tattoo studio interior space",
               imageAlt: "Office floor with people working at screens"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/coworkers-looking-monitor-1600.webp",
+              imageSrc: "photo://tattoo artists planning flash design",
               imageAlt: "Coworkers looking at a monitor together"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/saas-product/business-teammates-working-late-2-1600.webp",
+              imageSrc: "photo://tattoo studio manager working at desk",
               imageAlt: "Manager helping a teammate at a laptop"
             }
           ]}

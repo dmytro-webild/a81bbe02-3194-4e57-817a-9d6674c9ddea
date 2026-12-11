@@ -36,7 +36,7 @@ export default function HeroShapeSplit({
   secondaryButton = { text: "Funktionen entdecken", href: "#features" },
   scrollLabel = "Scrollen zum Entdecken",
   introDelay = 0,
-  imageSrc = "https://storage.googleapis.com/webild/users/user_3ND0zEh4fOKZdQDP1NqrnJFvxBI/uploaded-1796992323653-b6si9ufm.jpg",
+  imageSrc = "photo://tattoo studio cockpit main app dashboard",
   imageAlt = "TULISH Cockpit Anfragen-Dashboard",
   ariaLabel,
   className,
